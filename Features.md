@@ -25,10 +25,10 @@
 ### Folders
 When a user clicks 'Save', the recipe is saved to the Recipe Box like normal. However, a modal also pops up with a list of folders created by the user with the ability for the user to add the recipe to those folders
 
-- Users can view all recipes saved to a specific folder by navigating to that folder
-- Users should be able to update their folders
-- Users can add recipes to a folder at the time of saving that recipe
-- Users can remove recipes from a folder
+- Users can create folders
+- Users can add, remove and delete from their folders
+- Users can update folder details (name)
+- Users can delete their folders
 
 ## Bonus Features
 ### Your Recipe Box
