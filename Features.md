@@ -1,5 +1,6 @@
 
 
+
 # MVP Features
 ## Recipes
 
@@ -22,13 +23,17 @@
 - D
 	- Users should be able to Delete their reviews
 
-### Folders
+## Folders
 When a user clicks 'Save', the recipe is saved to the Recipe Box like normal. However, a modal also pops up with a list of folders created by the user with the ability for the user to add the recipe to those folders
 
-- Users can create folders
-- Users can add, remove and delete from their folders
-- Users can update folder details (name)
-- Users can delete their folders
+- C
+	- Users can create folders
+- R
+	- Users can add, remove and delete from their folders
+- U
+	- Users can update folder details (name)
+- D
+	- Users can delete their folders
 
 ## Bonus Features
 ### Your Recipe Box
