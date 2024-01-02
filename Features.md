@@ -1,6 +1,6 @@
 
 
-# Features List
+# MVP Features
 ## Recipes
 
  - C
@@ -22,7 +22,7 @@
 - D
 	- Users should be able to Delete their reviews
 
-## Additional Features (Not Required, Not Ordered)
+## Bonus Features
 ### Your Recipe Box
 - Users should be able to save a recipe and have it automatically added to their 'Recipe Box'
 - Users should be able to remove a recipe from their recipe box
