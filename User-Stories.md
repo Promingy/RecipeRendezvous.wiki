@@ -32,7 +32,7 @@
         -   I can log out of my account and be redirected to a page displaying recent FauxTweets.
             -   So that I can easily log out to keep my information secure.
 
-## Recipes
+## 1. Recipes
 ### Creating Recipes
  - As a logged in user, I want to be able to creating a new Recipe post
 	 - When I'm on the `/new-recipe` page:
@@ -57,7 +57,7 @@
 		- I can click "Delete" to permanently delete a Recipe that I have posted.
 			- So that when I no longer think a recipe is fitting for the site, I can easily remove it.
 
-## Reviews
+## 2. Reviews
 ### Creating Reviews 
 - As a logged in user, I want to be able to post new Review.
 	- When I'm on the `/recipes/recipe:id` page:
