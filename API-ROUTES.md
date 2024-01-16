@@ -187,3 +187,316 @@ Authenticates the current user with valid credentials and returns the current us
 	}
 }
 ```
+
+## Recipes
+### Create Recipe
+Takes in user input, creates a new recipe and returns the details of that new recipe
+- Require Authentication: True
+- Request
+	 - Method: POST
+	 - URL: /api/recipes
+	 - Body:
+```
+{
+	"category_id":  1,
+	"title":  "The Testiest Recipe",
+	"description":  "This is the testiest recipe in all of britania",
+	"servings":  "10",
+	"prep_time":  100,
+	"cook_time":  300,
+	"preview_image":  "http://theTestiestImage.com",
+	"ingredients":  {
+		"1":  {
+			"ingredient":  "potatoe",
+			"ingredient_quantity":  7,
+			"ingredient_measurement_id":  3
+		},
+		"2":  {
+			"ingredient":  "tomatoe",
+			"ingredient_quantity":  10,
+			"ingredient_measurement_id":  2
+		}
+	},
+	"steps":  {
+		"1":  {
+			"step_number":  1,
+			"description":  "first, cook the potatoes, then cook the tomatoes"
+		}
+	}
+}
+```
+- Successful Response
+	- Status Code: 200
+	- Header: 
+		- Content-Type: application/json
+	- Body
+```
+{
+  "category_id": 1,
+  "cook_time": 300,
+  "created_at": "Tue, 16 Jan 2024 01:25:15 GMT",
+  "description": "This is the testiest recipe in all of britania",
+  "id": 37,
+  "owner": {
+    "bio": "I'm a test bio",
+    "email": "TesterMcTesty@gmail.com",
+    "first_name": "Tester",
+    "id": 14,
+    "last_name": "McTesty",
+    "profile_pic": "http://testURL.com"
+  },
+  "owner_id": 14,
+  "prep_time": 100,
+  "preview_image": "http://theTestiestImage.com",
+  "servings": 10.0,
+  "title": "The Testiest Recipe"
+}
+```
+- Error Response: Body Validations
+	- Status Code: 400
+	- Headers: 
+		- Content-Type: application/json
+	- Body
+```
+{
+	"errors":  {
+		"category_id":  [
+			"This field is required."
+		],
+		"cook_time":  [
+			"This field is required."
+		],
+		"description":  [
+			"This field is required."
+		],
+		"ingredient":  [
+			"This field is required."
+		],
+		"ingredient_quantity":  [
+			"This field is required."
+		],
+		"measurement_id":  [
+			"This field is required."
+		],
+		"prep_time":  [
+			"This field is required."
+		],
+		"preview_image":  [
+			"This field is required."
+		],
+		"servings":  [
+			"This field is required."
+		],
+		"step_description":  [
+			"This field is required."
+		],
+		"step_number":  [
+			"This field is required."
+		],
+		"title":  [
+			"This field is required."
+		]
+	}
+}
+```
+### Get All Recipes
+Queries the database for all of the recipes and returns an an object organized by category id's and an array of recipes in that category
+- User Authentication: False
+- Request
+	- Method: GET
+	- URL: /api/recipes
+	- Body: None
+	
+-  Successful Response
+	- Status Code: 200
+	- Headers: 
+		- Content-Type: application/json
+	- Body
+```
+{
+  "1": [
+    {
+      "all_ratings": 4,
+      "avg_rating": 3.5,
+      "category_id": 1,
+      "cook_time": 1,
+      "created_at": "Tue, 08 Aug 2023 11:10:00 GMT",
+      "description": "A classic and tasty guacamole served with crisp tortilla chips.",
+      "id": 13,
+      "owner": {
+        "bio": "I'm Marnie and I'd love to have a good tasting meal",
+        "email": "marnie@aa.io",
+        "first_name": "marnie",
+        "id": 2,
+        "last_name": "tester",
+        "profile_pic": "https://i.pinimg.com/474x/dd/94/3d/dd943d14b334896b33a8d3ba8e0cde05.jpg"
+      },
+      "owner_id": 2,
+      "prep_time": 15,
+      "preview_image": "https://thrivinghomeblog.com/wp-content/uploads/2022/01/Chips-and-Guacamole-3.jpg",
+      "ratings": [
+        {
+          "id": 32,
+          "rating": 5,
+          "recipe_id": 13,
+          "user_id": 3
+        },
+        {
+          "id": 33,
+          "rating": 4,
+          "recipe_id": 13,
+          "user_id": 4
+        },
+      ],
+      "servings": 6.0,
+      "title": "Guacamole and Chips"
+    },
+	]
+}
+
+```
+
+### Get Recipe by Id
+Returns all of the appropriate information for a single recipe, including associated reviews
+
+- User Authentication: False
+- Request
+	- Method: GET
+	- URL: /api/recipes/:recipeId
+	- Body: None
+	
+- Successful Response:
+	- Status Code: 200
+	- Headers: 
+		- Content-Type: application/json
+	- Body: 
+```
+{
+	"id":  1,
+	"all_ratings":  4,
+	"avg_rating":  3.25,
+	"category_id":  2,
+	"cook_time":  40,
+	"created_at":  "Sat, 13 Jan 2024 18:33:35 GMT",
+	"description":  "Classic Italian pasta dish with rich meat sauce.",
+	"title":  "Spaghetti Bolognese",
+	"owner_id":  3,
+	"prep_time":  20,
+	"servings":  4.0,
+	"preview_image":  "https://www.thevegspace.co.uk/wp-content/uploads/2015/06/FV-Insta-3.jpg",
+	"owner":  {
+		"bio":  " I'm Bob the Builder and I can always go for a good snack",
+		"email":  "bobbie@aa.io",
+		"first_name":  "bobbie",
+		"id":  3,
+		"last_name":  "builder",
+		"profile_pic":  "https://avatars.githubusercontent.com/u/5268568?v=4"
+	},
+	"ingredients":  {
+		"1":  {
+			"id":  1,
+			"ingredient":  "Spaghetti",
+			"ingredient_measurement_id":  8,
+			"ingredient_quantity":  300.0,
+			"recipe_id":  1
+		},
+		"2":  {
+			"id":  2,
+			"ingredient":  "Ground Beef",
+			"ingredient_measurement_id":  7,
+			"ingredient_quantity":  500.0,
+			"recipe_id":  1
+		},
+		"3":  {
+			"id":  3,
+			"ingredient":  "Tomato Sauce",
+			"ingredient_measurement_id":  1,
+			"ingredient_quantity":  400.0,
+			"recipe_id":  1
+		},
+		"118":  {
+			"id":  118,
+			"ingredient":  "Spaghetti",
+			"ingredient_measurement_id":  2,
+			"ingredient_quantity":  1.0,
+			"recipe_id":  1
+		}
+	},
+	"ratings":  [
+		{
+			"id":  1,
+			"rating":  4,
+			"recipe_id":  1,
+			"user_id":  1
+		},
+		{
+			"id":  2,
+			"rating":  3,
+			"recipe_id":  1,
+			"user_id":  2
+		},
+		{
+			"id":  94,
+			"rating":  2,
+			"recipe_id":  1,
+			"user_id":  4
+		},
+		{
+			"id":  95,
+			"rating":  4,
+			"recipe_id":  1,
+			"user_id":  5
+		}
+	],
+	"reviews":  [
+		{
+			"body":  "Delicious dish! I loved it.",
+			"created_at":  "Sat, 13 Jan 2024 18:33:35 GMT",
+			"edited":  false,
+			"id":  1,
+			"name":  "Demo Lition",
+			"private":  false,
+			"recipe_id":  1,
+			"review_likes":  {
+				"1":  {
+					"bio":  "My name is Demo-Lition and I'm really exicited to try new foods",
+					"email":  "demo@aa.io",
+					"first_name":  "Demo",
+					"id":  1,
+					"last_name":  "lition",
+					"profile_pic":  "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+				},
+				"2":  {
+					"bio":  "I'm Marnie and I'd love to have a good tasting meal",
+					"email":  "marnie@aa.io",
+					"first_name":  "marnie",
+					"id":  2,
+					"last_name":  "tester",
+					"profile_pic":  "https://i.pinimg.com/474x/dd/94/3d/dd943d14b334896b33a8d3ba8e0cde05.jpg"
+				}
+			},
+			"updated_at":  "Sat, 13 Jan 2024 18:33:35 GMT",
+			"user_id":  1
+		}
+	],
+	"steps":  {
+		"1.0":  {
+			"description":  "Boil water and cook spaghetti according to package instructions.",
+			"id":  1,
+			"recipe_id":  1,
+			"step_number":  1.0
+		},
+		"2.0":  {
+			"description":  "In a separate pan, brown ground beef until fully cooked.",
+			"id":  2,
+			"recipe_id":  1,
+			"step_number":  2.0
+		},
+		"3.0":  {
+			"description":  "Add tomato sauce to the cooked ground beef and simmer for 		10 minutes.",
+			"id":  3,
+			"recipe_id":  1,
+			"step_number":  3.0
+		}
+	}
+```
