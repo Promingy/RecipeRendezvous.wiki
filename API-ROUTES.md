@@ -1,3 +1,4 @@
+
 # API Documentation
 ## User Authentication/Authorization
 ### Sign-up a User
@@ -211,17 +212,14 @@ Takes in user input, creates a new recipe and returns the details of that new re
 			"ingredient_quantity":  7,
 			"ingredient_measurement_id":  3
 		},
-		"2":  {
-			"ingredient":  "tomatoe",
-			"ingredient_quantity":  10,
-			"ingredient_measurement_id":  2
-		}
+		... Rest of Ingredients
 	},
 	"steps":  {
 		"1":  {
 			"step_number":  1,
 			"description":  "first, cook the potatoes, then cook the tomatoes"
-		}
+		},
+		... Rest of Steps
 	}
 }
 ```
@@ -341,17 +339,13 @@ Queries the database for all of the recipes and returns an an object organized b
           "recipe_id": 13,
           "user_id": 3
         },
-        {
-          "id": 33,
-          "rating": 4,
-          "recipe_id": 13,
-          "user_id": 4
-        },
+        ... Rest of Ratings
       ],
       "servings": 6.0,
       "title": "Guacamole and Chips"
     },
 	]
+	... Rest of Categories / Recipes
 }
 
 ```
@@ -400,27 +394,7 @@ Returns all of the appropriate information for a single recipe, including associ
 			"ingredient_quantity":  300.0,
 			"recipe_id":  1
 		},
-		"2":  {
-			"id":  2,
-			"ingredient":  "Ground Beef",
-			"ingredient_measurement_id":  7,
-			"ingredient_quantity":  500.0,
-			"recipe_id":  1
-		},
-		"3":  {
-			"id":  3,
-			"ingredient":  "Tomato Sauce",
-			"ingredient_measurement_id":  1,
-			"ingredient_quantity":  400.0,
-			"recipe_id":  1
-		},
-		"118":  {
-			"id":  118,
-			"ingredient":  "Spaghetti",
-			"ingredient_measurement_id":  2,
-			"ingredient_quantity":  1.0,
-			"recipe_id":  1
-		}
+		Rest of Ingredients...
 	},
 	"ratings":  [
 		{
@@ -429,24 +403,7 @@ Returns all of the appropriate information for a single recipe, including associ
 			"recipe_id":  1,
 			"user_id":  1
 		},
-		{
-			"id":  2,
-			"rating":  3,
-			"recipe_id":  1,
-			"user_id":  2
-		},
-		{
-			"id":  94,
-			"rating":  2,
-			"recipe_id":  1,
-			"user_id":  4
-		},
-		{
-			"id":  95,
-			"rating":  4,
-			"recipe_id":  1,
-			"user_id":  5
-		}
+		Rest of Reviews...
 	],
 	"reviews":  [
 		{
@@ -466,14 +423,7 @@ Returns all of the appropriate information for a single recipe, including associ
 					"last_name":  "lition",
 					"profile_pic":  "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
 				},
-				"2":  {
-					"bio":  "I'm Marnie and I'd love to have a good tasting meal",
-					"email":  "marnie@aa.io",
-					"first_name":  "marnie",
-					"id":  2,
-					"last_name":  "tester",
-					"profile_pic":  "https://i.pinimg.com/474x/dd/94/3d/dd943d14b334896b33a8d3ba8e0cde05.jpg"
-				}
+				... Rest of Review Likes
 			},
 			"updated_at":  "Sat, 13 Jan 2024 18:33:35 GMT",
 			"user_id":  1
@@ -486,17 +436,6 @@ Returns all of the appropriate information for a single recipe, including associ
 			"recipe_id":  1,
 			"step_number":  1.0
 		},
-		"2.0":  {
-			"description":  "In a separate pan, brown ground beef until fully cooked.",
-			"id":  2,
-			"recipe_id":  1,
-			"step_number":  2.0
-		},
-		"3.0":  {
-			"description":  "Add tomato sauce to the cooked ground beef and simmer for 		10 minutes.",
-			"id":  3,
-			"recipe_id":  1,
-			"step_number":  3.0
-		}
+		... Rest of Steps
 	}
 ```
