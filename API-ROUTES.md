@@ -190,7 +190,7 @@ Authenticates the current user with valid credentials and returns the current us
 ```
 
 ## Recipes
-### Create Recipe
+### Create Recipe, Edit Recipe
 Takes in user input, creates a new recipe and returns the details of that new recipe
 - Require Authentication: True
 - Request
@@ -438,4 +438,216 @@ Returns all of the appropriate information for a single recipe, including associ
 		},
 		... Rest of Steps
 	}
+```
+
+### Get All Recipes by User Id
+Returns an object of all recipes owned by the user specified. 
+ - User Authentication: False
+ - Request
+	 - Method: GET
+	 - URL: /api/users/:userId/recipes
+	 - body: None
+ - Successful Response
+	 - Status Code: 200
+	 - Headers: 
+		 - Content-Type: application/json
+	- Body:
+```
+{
+  "owner": {
+    "bio": "My name is Demo-Lition and I'm really exicited to try new foods",
+    "email": "demo@aa.io",
+    "first_name": "Demo",
+    "id": 1,
+    "last_name": "lition",
+    "profile_pic": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+  },
+  "recipes": {
+    "3": {
+      "all_ratings": 7,
+      "avg_rating": 3.7142857142857144,
+      "category_id": 7,
+      "cook_time": 15,
+      "created_at": "Sat, 13 Jan 2024 18:33:35 GMT",
+      "description": "Quick and easy stir-fry with a variety of colorful vegetables.",
+      "id": 3,
+      "owner": {
+        "bio": "My name is Demo-Lition and I'm really exicited to try new foods",
+        "email": "demo@aa.io",
+        "first_name": "Demo",
+        "id": 1,
+        "last_name": "lition",
+        "profile_pic": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+      },
+      "owner_id": 1,
+      "prep_time": 10,
+      "preview_image": "https://hips.hearstapps.com/hmg-prod/images/veggie-stir-fry-1597687367.jpg",
+      "ratings": [
+        {
+          "id": 7,
+          "rating": 5,
+          "recipe_id": 3,
+          "user_id": 7
+        },
+        ... Rest of Ratings
+      ],
+      "servings": 3.0,
+      "title": "Vegetarian Stir-Fry"
+    },
+    ... Rest of Recipes
+  }
+}
+``` 
+
+### Delete Recipe
+Allows the owner of a recipe to delete it and return a success message
+
+- User Authentication: True
+- Request
+	- Method: DELETE
+	- URL: /api/recipes/:recipeId
+	- Body: None
+- Successful Response
+	- Status Code: 200
+	- Body: 
+```
+{
+    "message": "successful"
+}
+```
+
+- Error Response: Not Owner
+	- Status Code 403
+	- Headers
+		- Content-Type: application/json
+	-  Body
+```
+{
+    "error": "Unauthorized"
+}
+```
+
+- Error Response: Recipe Not Found
+	- Status Code: 404
+	- Headers
+		- Content-Type: application/json
+	- Body
+```
+{
+	"error":  "resource not found"
+}
+```
+
+## Ratings
+###  Create Rating
+- User Authorization: True
+- Request
+	- URL: /api/recipes/:recipeId/ratings
+	- Method: POST
+	- Headers
+		- Content-Type: application/json
+	- Body
+```
+{
+	"recipe_id":  1,
+	"user_id":  14,
+	"rating":  5
+}
+``` 
+
+- Successful Response
+	- Status Code: 200
+	- Headers
+		- Content-Type: application/json
+	- Body
+```
+{
+  "id": 168,
+  "rating": 5,
+  "recipe_id": 1,
+  "user_id": 14
+}
+``` 
+
+### Edit Rating
+- User Authorization: True
+- Request
+	- URL: /api/ratings/:ratingId
+	- Method: PUT
+	- Headers
+		- Content-Type: application/json
+	- Body
+```
+{
+	"recipe_id":  1,
+	"user_id":  14,
+	"rating":  1
+}
+```
+
+- Successful Response
+	- Status Code: 200
+	- Headers
+		- Content-Type: application/json
+	-  Body
+```
+{
+  "id": 168,
+  "rating": 1,
+  "recipe_id": 1,
+  "user_id": 14
+}
+```
+
+- Error Response: Invalid Id
+	- Status Code: 404
+	- Headers
+		- Content-Type: application/json
+	- Body
+```
+{
+  "errors": "Rating not found"
+}
+```
+
+### Delete Rating
+- User Authorization: True
+- Request
+	- URL: /api/ratings/:ratingId
+	- Method: DELETE
+	- Headers
+		- Content-Type: application/json
+	- Body: None
+
+- Successful Response
+	- Status Code: 200
+	- Headers
+		- Content-Type: application/json
+	- Body
+```
+{
+    "message": "successfully deleted"
+}
+```
+
+- Error Response: Invalid Id
+	- Status Code: 404
+	- Headers
+		- Content-Type: application/json
+	-  Body
+```
+{
+    "errors": "Rating not found"
+}
+```
+
+- Error Response: Unauthorized
+	- Status Code: 401
+	- Headers
+		- Content-Type: application/json
+	-  Body
+```
+{
+  "errors": "Unauthorized"
+}
 ```
